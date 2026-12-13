@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "AI Code Reviewer",
+  "version": "2.0.0",
+  "description": "Automated 5-Level AI Pull Request Code Reviews powered by Groq & GitHub App.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "http://127.0.0.1:8000/*",
+    "https://github.com/*"
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "AI Code Reviewer",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*/*/pull/*"
+      ],
+      "js": [
+        "content/github-content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://localhost:8000/api/auth/github/callback*",
+        "http://127.0.0.1:8000/api/auth/github/callback*"
+      ],
+      "js": [
+        "content/auth-content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}

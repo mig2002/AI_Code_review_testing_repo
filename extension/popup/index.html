@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Code Reviewer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon">🤖</span>
+        <span class="brand-title">AI Code Reviewer</span>
+      </div>
+      <div id="user-pill" class="user-pill hidden">
+        <img id="user-avatar" src="" alt="Avatar" class="avatar">
+        <span id="user-name" class="username"></span>
+        <button id="btn-logout" class="icon-btn" title="Sign Out">✕</button>
+      </div>
+    </header>
+
+    <!-- State 1: Unauthenticated -->
+    <section id="auth-section" class="view-section">
+      <div class="hero-card">
+        <div class="hero-badge">AI-Powered PR Reviewer</div>
+        <h2>Automated Multi-Level Code Reviews</h2>
+        <p>Connect your GitHub account to enable automated security, logic, and performance reviews on your pull requests.</p>
+        
+        <button id="btn-github-login" class="btn btn-primary btn-block">
+          <svg class="gh-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          Sign in with GitHub
+        </button>
+
+        <div class="divider"><span>OR QUICK DEV TEST</span></div>
+
+        <button id="btn-dev-login" class="btn btn-secondary btn-block">
+          ⚡ One-Click Local Sign In
+        </button>
+      </div>
+    </section>
+
+    <!-- State 2: Authenticated Dashboard -->
+    <section id="dashboard-section" class="view-section hidden">
+      <!-- GitHub App Banner (if not installed) -->
+      <div id="install-banner" class="alert-banner hidden">
+        <div class="alert-text">
+          <b>GitHub App Required</b>
+          <span>Install our GitHub App to enable automated PR webhooks.</span>
+        </div>
+        <button id="btn-install-app" class="btn btn-sm btn-accent">Install App</button>
+      </div>
+
+      <!-- Live Review Stage Monitor (active during processing) -->
+      <div id="live-stage-card" class="stage-card hidden">
+        <div class="stage-header">
+          <span class="stage-spinner"></span>
+          <span id="stage-pr-title" class="stage-title">Reviewing PR...</span>
+        </div>
+        <div class="stage-steps">
+          <div class="step-item"><span class="step-icon">🛡️</span> Level 1: Secrets <span class="step-badge done">✔</span></div>
+          <div class="step-item"><span class="step-icon">🔒</span> Level 2: Security <span class="step-badge active">🔄</span></div>
+          <div class="step-item"><span class="step-icon">🐛</span> Level 3: Logic <span class="step-badge pending">⏳</span></div>
+          <div class="step-item"><span class="step-icon">⚡</span> Level 4: Performance <span class="step-badge pending">⏳</span></div>
+          <div class="step-item"><span class="step-icon">✨</span> Level 5: Quality <span class="step-badge pending">⏳</span></div>
+        </div>
+      </div>
+
+      <!-- Tabs / Navigation -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="tab-repos">Repositories</button>
+        <button class="tab-btn" data-tab="tab-reviews">Review History</button>
+      </div>
+
+      <!-- Tab 1: Repositories List -->
+      <div id="tab-repos" class="tab-content active">
+        <div class="section-toolbar">
+          <span class="section-label">Active Repositories</span>
+          <button id="btn-sync-repos" class="icon-text-btn" title="Sync from GitHub">
+            <span class="sync-icon">🔄</span> Sync
+          </button>
+        </div>
+        <div id="repos-list" class="items-list">
+          <div class="empty-state">Loading repositories...</div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Review History -->
+      <div id="tab-reviews" class="tab-content">
+        <div class="section-toolbar">
+          <span class="section-label">Recent Reviews</span>
+        </div>
+        <div id="reviews-list" class="items-list">
+          <div class="empty-state">No reviews yet. Open a PR to trigger review!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>Groq Powered</span>
+      <span id="api-status-indicator" class="status-indicator"><span class="dot online"></span> API Ready</span>
+    </footer>
+  </div>
+
+  <script src="../api/client.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -141,12 +141,5 @@ class Settings(BaseSettings):
             return self.HF_MODEL
         return self.GROQ_MODEL
 
-    # Backward compatibility shim
-    @property
-    def NVIDIA_API_KEY(self) -> str:
-        return ""
-
-
-
 settings = Settings()
 

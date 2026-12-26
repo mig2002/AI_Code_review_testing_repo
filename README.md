@@ -1,6 +1,6 @@
 # 🤖 Production-Ready Multi-User AI Code Review Platform
 
-A enterprise-ready, multi-user AI Code Review platform powered by **NVIDIA NIM AI Models** (such as `meta/llama-3.2-11b-vision-instruct`, `meta/llama-3.3-70b-instruct`, `deepseek-ai/deepseek-r1`), integrating seamlessly with **GitHub Apps**, **FastAPI**, **PostgreSQL**, an asynchronous background review worker, and a **Chrome / Edge Manifest V3 Browser Extension**.
+A enterprise-ready, multi-user AI Code Review platform powered by **Groq** (with Hugging Face as an alternative provider), integrating seamlessly with **GitHub Apps**, **FastAPI**, **PostgreSQL**, an asynchronous background review worker, and a **Chrome / Edge Manifest V3 Browser Extension**.
 
 ---
 
@@ -43,8 +43,8 @@ flowchart TD
         WORKER -->|Fetch Diff & Post Reviews| GH_API
     end
 
-    subgraph AI ["NVIDIA NIM"]
-        NIM[NVIDIA NIM Inference API]
+    subgraph AI ["Groq"]
+        NIM[Groq Inference API]
         WORKER <-->|5-Tier Analysis Prompts| NIM
     end
 ```
@@ -52,7 +52,7 @@ flowchart TD
 ### 1. Multi-User & Secure GitHub App Integration
 - **Zero Static Tokens:** Uses RS256 JWT signatures and GitHub App installation access tokens that automatically expire after 1 hour.
 - **Strict Tenant Isolation:** Each developer only views and toggles repositories they belong to or installed the GitHub App on.
-- **Safe Browser Extension:** Manifest V3 extension never receives or stores backend secrets (`NVIDIA_API_KEY`, RSA Private Key, or Database credentials).
+- **Safe Browser Extension:** Manifest V3 extension never receives or stores backend secrets (`GROQ_API_KEY`, RSA Private Key, or Database credentials).
 
 ### 2. Five-Tier Specialized AI Inspection
 1. **Level 1 — Secrets & Leaks:** Scans diffs for leaked API keys, tokens, exposed credentials, private keys.
@@ -93,7 +93,7 @@ AI_Code_review/
 │   │   ├── github_app.py           # RS256 JWT generator & Installation token cache
 │   │   ├── auth_service.py         # OAuth code exchange & HS256 JWT issuer
 │   │   ├── diff_parser.py          # Unified diff parser & line number mapper
-│   │   ├── nvidia_client.py        # NVIDIA NIM API client (OpenAI-compatible)
+│   │   ├── groq_client.py          # Groq / Hugging Face API client (OpenAI-compatible)
 │   │   ├── review_engine.py        # 5-tier prompt orchestrator & confidence filter
 │   │   └── github_service.py       # GitHub REST client for reviews & inline comments
 │   ├── templates/
@@ -115,7 +115,7 @@ AI_Code_review/
 │   └── api/
 │       └── client.js               # Extension HTTP API client
 ├── scripts/
-│   ├── test_nvidia_connection.py   # Verify NVIDIA NIM credentials & latency
+│   ├── test_groq_connection.py     # Verify configured LLM credentials & connectivity
 │   └── simulate_pr_review.py       # Standalone CLI simulator for local diffs / PRs
 ├── tests/                          # 100% Passing Unit & Integration Tests
 │   ├── test_diff_parser.py         # Diff parser & line mapping tests
@@ -168,7 +168,7 @@ Under **Permissions & events**:
 1. **Configure Environment:**
    ```bash
    cp .env.example .env
-   # Add your NVIDIA_API_KEY, GITHUB_APP_ID, and GITHUB_WEBHOOK_SECRET
+   # Add your GROQ_API_KEY, GITHUB_APP_ID, and GITHUB_WEBHOOK_SECRET
    ```
 
 2. **Start Services (FastAPI + PostgreSQL 16):**

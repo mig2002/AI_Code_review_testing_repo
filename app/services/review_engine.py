@@ -10,7 +10,7 @@ from app.schemas.review import (
     ReviewVerdict,
 )
 from app.services.diff_parser import FileDiffContext
-from app.services.nvidia_client import GroqClient, NvidiaClient
+from app.services.groq_client import GroqClient
 
 logger = logging.getLogger(__name__)
 
@@ -59,9 +59,8 @@ You MUST respond strictly with a valid JSON object matching this schema:
 class ReviewEngine:
     """Orchestrates multi-level AI reviews across pull request diffs."""
 
-    def __init__(self, nvidia_client: Optional[GroqClient] = None):
-        self.nvidia_client = nvidia_client or GroqClient()
-        self.client = self.nvidia_client
+    def __init__(self, llm_client: Optional[GroqClient] = None):
+        self.llm_client = llm_client or GroqClient()
 
     def review_pull_request(
         self,
@@ -81,7 +80,7 @@ class ReviewEngine:
             )
 
         # Prepare diff prompt with global token-safe budget for rate-limited providers like Groq
-        is_groq = getattr(self.nvidia_client, "provider", "") == "groq"
+        is_groq = getattr(self.llm_client, "provider", "") == "groq"
         max_total_chars = 14000 if is_groq else 100000
 
         diff_sections = []
@@ -120,8 +119,8 @@ class ReviewEngine:
 Analyze the changes across all 5 levels and output the JSON review report.
 """
 
-        logger.info(f"Submitting review prompt to Groq ({self.nvidia_client.model}) for {len(files)} files...")
-        response_json = self.nvidia_client.complete_json(
+        logger.info(f"Submitting review prompt to {self.llm_client.provider} ({self.llm_client.model}) for {len(files)} files...")
+        response_json = self.llm_client.complete_json(
             system_prompt=SYSTEM_PROMPT,
             user_prompt=user_prompt,
             temperature=0.15,

@@ -15,7 +15,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 from app.config import settings
-from app.services.nvidia_client import NvidiaClient
+from app.services.groq_client import GroqClient
 
 console = Console()
 
@@ -60,7 +60,7 @@ def main():
                 "1. Visit [bold underline blue]https://console.groq.com/keys[/bold underline blue] to generate a free Groq API key.\n"
                 "2. Paste it into [bold green].env[/bold green] as `GROQ_API_KEY=gsk_...`\n"
                 "3. Model is configured as: `GROQ_MODEL=deepseek-r1-distill-qwen-32b`\n"
-                "4. Run this script again: [bold cyan]python scripts/test_nvidia_connection.py[/bold cyan]\n"
+                "4. Run this script again: [bold cyan]python scripts/test_groq_connection.py[/bold cyan]\n"
             )
         elif provider == "huggingface":
             console.print(
@@ -68,20 +68,20 @@ def main():
                 "1. Visit [bold underline blue]https://huggingface.co/settings/tokens[/bold underline blue] to generate a User Access Token.\n"
                 "2. Paste it into [bold green].env[/bold green] as `HF_TOKEN=hf_...`\n"
                 "3. Model is set to: `HF_MODEL=deepseek-ai/DeepSeek-R1-Distill-Qwen-32B`\n"
-                "4. Run this script again: [bold cyan]python scripts/test_nvidia_connection.py[/bold cyan]\n"
+                "4. Run this script again: [bold cyan]python scripts/test_groq_connection.py[/bold cyan]\n"
             )
         else:
             console.print(
                 "\n[bold yellow]⚠️ GROQ_API_KEY is not set or still set to placeholder in .env![/bold yellow]\n"
                 "1. Visit [bold underline blue]https://console.groq.com/keys[/bold underline blue] to generate a free Groq API key.\n"
                 "2. Paste it into [bold green].env[/bold green] as `GROQ_API_KEY=gsk_...`\n"
-                "3. Run this script again: [bold cyan]python scripts/test_nvidia_connection.py[/bold cyan]\n"
+                "3. Run this script again: [bold cyan]python scripts/test_groq_connection.py[/bold cyan]\n"
             )
         return
 
     console.print(f"\n[dim]Sending test ping to [bold]{settings.effective_llm_model}[/bold] via {provider_title}...[/dim]")
 
-    client = NvidiaClient()
+    client = GroqClient()
     result = client.check_connection()
 
     if result.get("success"):

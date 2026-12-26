@@ -144,7 +144,6 @@ class GroqClient:
             raise ValueError(f"Model output was not valid JSON: {raw_text[:200]}") from jde
 
 
-# Aliases
+# Backward-compatible generic client name.
 LLMClient = GroqClient
-NvidiaClient = GroqClient
 
